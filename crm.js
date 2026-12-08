@@ -27,7 +27,6 @@ function clearSearch() {
   activeRequestToken += 1;
   recordInput.value = "";
   phoneInput.value = "";
-  const requestToken = ++activeRequestToken;
   results.hidden = true;
   tableBody.replaceChildren();
   recordChip.textContent = "";
@@ -53,6 +52,8 @@ function searchRecords() {
     }
   }
 
+  if (activeRequestCancel) activeRequestCancel();
+  const requestToken = ++activeRequestToken;
   results.hidden = true;
   tableBody.replaceChildren();
   recordChip.textContent = "";
