@@ -4,15 +4,36 @@ const searchForm = document.querySelector("#crm-search");
 const recordInput = document.querySelector("#record-number");
 const phoneInput = document.querySelector("#phone-number");
 const searchButton = document.querySelector("#search-button");
+const clearButton = document.querySelector("#clear-button");
+const zoomIframe = document.querySelector("#zoom-embeddable-phone-iframe");
 const status = document.querySelector("#search-status");
 const results = document.querySelector("#results");
 const tableBody = document.querySelector("#record-table");
 const recordChip = document.querySelector("#record-chip");
+let activeRequestToken = 0;
+let activeRequestCancel = null;
+const handledCallIds = new Set();
+let lastAutoSearch = { phone: "", time: 0 };
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   searchRecords();
 });
+
+clearButton.addEventListener("click", clearSearch);
+
+function clearSearch() {
+  if (activeRequestCancel) activeRequestCancel();
+  activeRequestToken += 1;
+  recordInput.value = "";
+  phoneInput.value = "";
+  const requestToken = ++activeRequestToken;
+  results.hidden = true;
+  tableBody.replaceChildren();
+  recordChip.textContent = "";
+  setStatus("", "");
+  searchButton.disabled = false;
+}
 
 function searchRecords() {
   const recordNo = recordInput.value.trim();
@@ -41,15 +62,26 @@ function searchRecords() {
   const callbackName = "crmSearch_" + Date.now() + "_" + Math.floor(Math.random() * 1000000);
   const script = document.createElement("script");
   let finished = false;
+  let timeout;
   const cleanup = () => {
     delete window[callbackName];
     script.remove();
-    searchButton.disabled = false;
+    if (activeRequestToken === requestToken) {
+      searchButton.disabled = false;
+      activeRequestCancel = null;
+    }
   };
-  const timeout = window.setTimeout(() => {
+  activeRequestCancel = () => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(timeout);
+    cleanup();
+  };
+  timeout = window.setTimeout(() => {
     if (finished) return;
     finished = true;
     cleanup();
+    if (requestToken !== activeRequestToken) return;
     setStatus("The search did not respond. Check the Apps Script deployment and try again.", "error");
   }, 15000);
 
@@ -58,6 +90,7 @@ function searchRecords() {
     finished = true;
     window.clearTimeout(timeout);
     cleanup();
+    if (requestToken !== activeRequestToken) return;
     if (!payload || !payload.ok) {
       setStatus(payload?.error || "No matching records found.", "error");
       return;
@@ -75,6 +108,7 @@ function searchRecords() {
     finished = true;
     window.clearTimeout(timeout);
     cleanup();
+    if (requestToken !== activeRequestToken) return;
     setStatus("The search request failed. Check the Apps Script deployment and try again.", "error");
   };
 
@@ -118,3 +152,33 @@ if (callerNumber) {
   phoneInput.value = callerNumber;
   searchRecords();
 }
+
+/* Smart Embed posts call events to the page after the admin installs it,
+   allowlists the website, and the agent signs in to the embedded phone. */
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://applications.zoom.us" ||
+      event.source !== zoomIframe.contentWindow) return;
+
+  const message = event.data;
+  if (!message || !["zp-call-ringing-event", "zp-call-connected-event"].includes(message.type)) return;
+  const call = message.data || {};
+  if (call.direction !== "inbound") return;
+
+  const callerNumber = call.caller && (call.caller.phoneNumber || call.caller.number);
+  if (!callerNumber) return;
+
+  const callId = call.callId ? String(call.callId) : "";
+  if (callId && handledCallIds.has(callId)) return;
+  if (callId) {
+    handledCallIds.add(callId);
+    if (handledCallIds.size > 50) handledCallIds.delete(handledCallIds.values().next().value);
+  } else if (lastAutoSearch.phone === callerNumber && Date.now() - lastAutoSearch.time < 15000) {
+    return;
+  }
+
+  lastAutoSearch = { phone: callerNumber, time: Date.now() };
+  recordInput.value = "";
+  phoneInput.value = callerNumber;
+  setStatus("Incoming caller detected. Searching the spreadsheet…", "");
+  searchRecords();
+});
