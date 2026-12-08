@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CRM | Fortune Life</title>
+  <link rel="stylesheet" href="crm.css">
+  <script src="crm.js" defer></script>
+</head>
+<body>
+  <header class="crm-header">
+    <a class="crm-brand" href="index.html" aria-label="Fortune Life contact page">
+      <img src="images/fortunelife.png" alt="Fortune Life">
+    </a>
+    <div class="crm-wordmark"><span>FORTUNE LIFE</span><strong>CRM</strong></div>
+  </header>
+  <main class="crm-main">
+    <a class="back-link" href="index.html">← Contact Us</a>
+    <section class="crm-card">
+      <div class="card-heading"><span class="eyebrow">CUSTOMER RECORDS</span><h1>CRM Search</h1><p>Find a submitted inquiry by its record number.</p></div>
+      <form id="crm-search" class="search-form">
+        <label for="record-number">Record No:</label>
+        <div class="search-controls">
+          <input id="record-number" name="recordNo" inputmode="numeric" autocomplete="off" pattern="[0-9]*" placeholder="e.g. 1000" required>
+          <button type="submit" id="search-button"><span>Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+        </div>
+      </form>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <section class="results" id="results" hidden aria-label="Search result">
+        <div class="results-title"><div><span class="eyebrow">MATCHING RECORD</span><h2>Submission details</h2></div><span class="record-chip" id="record-chip"></span></div>
+        <div class="table-wrap"><table><tbody id="record-table"></tbody></table></div>
+      </section>
+    </section>
+    <p class="privacy-note">This CRM is not password-protected. Anyone who can reach this page can search submitted contact details.</p>
+  </main>
+  <footer class="crm-footer"><span>Fortune Life Insurance Co., Inc.</span><a href="index.html">Back to Contact Us</a></footer>
+</body>
+</html>

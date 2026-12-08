@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Fortune Life Insurance Company.">
+  <title>Contact Us | Fortune Life</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="utility-bar"><div class="utility-inner">
+      <a href="#">PAY ONLINE</a><a href="#">CLAIMS <span class="chevron">⌄</span></a><a href="#">PA REGISTRATION</a><a href="#">BOOK NOW <span class="new-badge">NEW!</span></a><a href="#"><svg class="ico login-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.5-2.5 3.2-3.2 5.5-3.200s4 .7 5.500 3.200"/></svg> LOGIN</a>
+    </div></div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="nav-inner"><a class="logo-link" href="#" aria-label="Fortune Life home"><img class="logo" src="images/fortunelife.png" alt="Fortune Life – Securing your tomorrow today"></a>
+        <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">☰</button>
+        <div class="nav-links"><a href="#">ABOUT US</a><a href="#">BUY ONLINE</a><a href="#">PRODUCTS</a><a href="#">CAREERS</a><a href="#">SUPPORT</a></div>
+      </div>
+    </nav>
+  </header>
+  <section class="hero"><div class="hero-inner"><h1>Contact Us</h1></div></section>
+  <main class="content-shell">
+    <section class="contact-grid" aria-label="Contact Fortune Life">
+      <div class="form-column">
+        <p class="intro">Fortune Life pledges to promote consciousness of the imperatives of insurance protection by fostering communication with its policyholders and the general public. Should you need to communicate anything to the company, specifically regarding its products and services, simply fill out the form below.</p>
+        <form id="contact-form">
+          <label class="field inquiry-field">Select Inquiry Type *
+            <select name="inquiryType" required>
+              <option value="" selected disabled>Select Inquiry</option>
+              <option>General concerns/feedback</option><option>Policy Inquiries/Services</option><option>Claims Assistance</option><option>About My Account</option>
+            </select>
+          </label>
+          <div class="fields three">
+            <label class="field">First Name *<input name="firstName" autocomplete="given-name" placeholder="e.g John" required></label>
+            <label class="field">Middle Name<input name="middleName" autocomplete="additional-name" placeholder="Doe"></label>
+            <label class="field">Last Name *<input name="lastName" autocomplete="family-name" placeholder="Doe" required></label>
+          </div>
+          <div class="fields two">
+            <label class="field">Contact Number *<input name="contactNumber" type="tel" autocomplete="tel" placeholder="e.g 09171234567" required></label>
+            <label class="field">Email Address *<input name="email" type="email" autocomplete="email" placeholder="e.g johndoe@email.com" required></label>
+          </div>
+          <label class="field message-field">Message<textarea name="message" placeholder="Type a message" rows="5"></textarea></label>
+          <div class="form-actions"><button class="clear-button" type="reset">Clear</button><button class="submit-button" type="submit">Submit</button></div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="details-column">
+        <iframe class="map" title="Fortune Life Insurance Company location" src="https://maps.google.com/maps?q=Fortune%20Life%20Insurance%20Company%20Incorporated%2C%20Makati&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="address info-row"><span class="info-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><p>Fortune Life Building<br>162 Legazpi Street, Legazpi Village<br>Brgy. San Lorenzo<br>Makati City, 1229</p></div>
+        <div class="schedule"><p>Operating Schedule:<br>Monday to Thursday, 8AM to 6PM<br>Friday, 8AM to 5PM</p></div>
+        <div class="phones info-row"><span class="info-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><p><a href="tel:+63282309999">(02) 8230-9999</a><br><a href="tel:+63282343399">(02) 8234-3399</a></p></div>
+        <section class="feedback">
+          <div class="info-row"><span class="info-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span><p>We value your feedback.</p></div>
+          <div class="email-list">
+            <span>For General concerns:</span><a href="mailto:inquiries@fortunelife.com">inquiries@fortunelife.com</a>
+            <span>For Policy-related &amp; Payment concerns:</span><a href="mailto:customerservice@fortunelife.com">customerservice@fortunelife.com</a>
+            <span>For Claims concerns:</span><a href="mailto:claims@fortunelife.com">claims@fortunelife.com</a>
+            <span>For HMO-related concerns:</span><a href="mailto:health@fortunelife.com">health@fortunelife.com</a>
+            <span>For Products concerns:</span><a href="mailto:financialadvisor@fortunelife.com">financialadvisor@fortunelife.com</a>
+            <span>For OFW concerns:</span><a href="mailto:migrantworkersservice@fortunelife.com">migrantworkersservice@fortunelife.com</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-grid">
+    <section><h2>CONTACT US</h2><p>⌖ &nbsp; Fortune Life Building 162 Legazpi St., Legazpi Village Brgy. San Lorenzo Makati City, 1229</p><p>♧ &nbsp; (02) 8230-9999<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(02) 8234-3399</p><p>✉ &nbsp; fortlife@fortunelife.com</p><h3>SOCIAL MEDIA</h3><div class="socials"><a href="#">f</a><a href="#">◎</a><a href="#">in</a><a href="#">▶</a></div></section>
+    <section><h2>LOCATIONS</h2><a href="#">Metro Manila</a><a href="#">Luzon</a><a href="#">Visayas</a><a href="#">Mindanao</a><h3>FAQS</h3><a href="#">Frequently Asked Questions</a></section>
+    <section><h2>ABOUT US</h2><a href="#">Mission and Vision</a><a href="#">Core Values</a><a href="#">History</a><a href="#">Philosophy</a><a href="#">Financial Highlights</a><a href="#">People Behind Our Success</a><a href="#">Certification</a></section>
+    <section class="regulated"><h2>REGULATED BY</h2><div class="footer-seal">INSURANCE COMMISSION<br><small>REPUBLIC OF THE PHILIPPINES</small></div><h2>MEMBER:</h2><div class="member-marks"><b>PLIA</b><b>ALC</b></div></section>
+  </div><div class="footer-bottom"><span>Terms of Use &nbsp;&nbsp; Privacy Policy &nbsp;&nbsp; Disclaimer</span><span>© Copyright 2021 - Fortune Life Insurance Co., Inc. All Rights Reserved</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
