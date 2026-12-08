@@ -40,16 +40,23 @@ function doPost(e) {
   }
 }
 
-// CRM JSONP endpoint. A callback is required for cross-origin browser reads.
+// JSONP lets the static GitHub Pages site read results cross-origin.
 function doGet(e) {
   const params = (e && e.parameter) || {};
   const callback = String(params.callback || "");
-  if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) return json_({ ok: false, error: "A valid callback is required." });
+  if (!/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
+    return json_({ ok: false, error: "A valid callback is required." });
+  }
 
-  const recordNo = Number(String(params.recordNo || "").trim());
+  const recordNoText = String(params.recordNo || "").trim();
+  const phoneNumber = String(params.phoneNumber || params.phone || "").trim();
   let result;
-  if (!Number.isInteger(recordNo) || recordNo < FIRST_RECORD_NO) {
+  if (Boolean(recordNoText) === Boolean(phoneNumber)) {
+    result = { ok: false, error: "Enter either a record number or a phone number." };
+  } else if (recordNoText && !/^\\d{4,}$/.test(recordNoText)) {
     result = { ok: false, error: "Enter a valid record number." };
+  } else if (phoneNumber && normalizePhone_(phoneNumber).length < 7) {
+    result = { ok: false, error: "Enter a valid phone number." };
   } else {
     const lock = LockService.getScriptLock();
     try {
@@ -57,9 +64,18 @@ function doGet(e) {
       const sheet = getSubmissionsSheet_(SpreadsheetApp.openById(SPREADSHEET_ID));
       backfillAndGetNextRecordNo_(sheet);
       const lastRow = sheet.getLastRow();
-      const values = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues() : [];
-      const row = values.find((item) => Number(item[0]) === recordNo);
-      result = row ? { ok: true, record: rowToObject_(row) } : { ok: false, error: "No record found for that number." };
+      const rows = lastRow > 1
+        ? sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues()
+        : [];
+      if (recordNoText) {
+        const match = rows.find((row) => String(row[0]) === recordNoText);
+        result = match
+          ? { ok: true, records: [rowToObject_(match)] }
+          : { ok: false, error: "No record found for that number." };
+      } else {
+        const matches = rows.filter((row) => phoneMatches_(row[6], phoneNumber)).map(rowToObject_);
+        result = { ok: true, records: matches };
+      }
     } catch (error) {
       console.error(error && error.stack ? error.stack : String(error));
       result = { ok: false, error: "The record search failed. Check Apps Script executions." };
@@ -68,9 +84,24 @@ function doGet(e) {
     }
   }
 
-  const payload = JSON.stringify(result).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  const payload = JSON.stringify(result).replace(/\\u2028/g, "\\\\u2028").replace(/\\u2029/g, "\\\\u2029");
   return ContentService.createTextOutput(callback + "(" + payload + ");")
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+function normalizePhone_(value) {
+  return String(value || "").replace(/\\D/g, "");
+}
+
+function phoneMatches_(storedValue, searchValue) {
+  const stored = normalizePhone_(storedValue);
+  const searched = normalizePhone_(searchValue);
+  if (!stored || !searched) return false;
+  if (stored === searched) return true;
+  // Treat a leading US country code as equivalent to a ten-digit US number.
+  if (stored.length === 11 && stored.charAt(0) === "1" && searched.length === 10) return stored.slice(-10) === searched;
+  if (searched.length === 11 && searched.charAt(0) === "1" && stored.length === 10) return searched.slice(-10) === stored;
+  return false;
 }
 
 function getSubmissionsSheet_(spreadsheet) {
@@ -120,14 +151,14 @@ function rowToObject_(row) {
 
 function safeCell_(value) {
   const text = String(value || "").trim();
-  return /^[=+\-@]/.test(text) ? "'" + text : text;
+  return /^[=+\\-@]/.test(text) ? "'" + text : text;
 }
 
 function json_(value) {
   return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Optional: run manually in the Apps Script editor to verify write access.
+// Optional: run manually in Apps Script to verify write access.
 function testSpreadsheetWrite() {
   const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
   const sheet = getSubmissionsSheet_(spreadsheet);
