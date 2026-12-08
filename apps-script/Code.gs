@@ -53,7 +53,7 @@ function doGet(e) {
   let result;
   if (Boolean(recordNoText) === Boolean(phoneNumber)) {
     result = { ok: false, error: "Enter either a record number or a phone number." };
-  } else if (recordNoText && !/^\\d{4,}$/.test(recordNoText)) {
+  } else if (recordNoText && !/^\d{4,}$/.test(recordNoText)) {
     result = { ok: false, error: "Enter a valid record number." };
   } else if (phoneNumber && normalizePhone_(phoneNumber).length < 7) {
     result = { ok: false, error: "Enter a valid phone number." };
@@ -84,13 +84,13 @@ function doGet(e) {
     }
   }
 
-  const payload = JSON.stringify(result).replace(/\\u2028/g, "\\\\u2028").replace(/\\u2029/g, "\\\\u2029");
+  const payload = JSON.stringify(result).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   return ContentService.createTextOutput(callback + "(" + payload + ");")
     .setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
 
 function normalizePhone_(value) {
-  return String(value || "").replace(/\\D/g, "");
+  return String(value || "").replace(/\D/g, "");
 }
 
 function phoneMatches_(storedValue, searchValue) {
@@ -151,7 +151,7 @@ function rowToObject_(row) {
 
 function safeCell_(value) {
   const text = String(value || "").trim();
-  return /^[=+\\-@]/.test(text) ? "'" + text : text;
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function json_(value) {
