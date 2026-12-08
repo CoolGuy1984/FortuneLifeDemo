@@ -8,3 +8,9 @@ html,body{min-height:100%}body{min-height:100vh;display:flex;flex-direction:colu
 .zoom-phone-section iframe{display:block;width:100%;max-width:100%;height:min(580px,calc(100vh - 52px));min-height:300px;flex:none;border:0;border-radius:6px;background:#fff}
 @supports(height:100dvh){.zoom-phone-section iframe{height:min(580px,calc(100dvh - 52px))}}
 @media(max-width:520px){.zoom-phone-section{right:10px;bottom:10px;width:min(366px,calc(100vw - 20px));padding:6px}.zoom-phone-section iframe{height:min(580px,calc(100vh - 40px));min-height:260px}@supports(height:100dvh){.zoom-phone-section iframe{height:min(580px,calc(100dvh - 40px))}}}
+
+.search-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
+.search-form .search-actions button{margin-top:0}
+.search-form .clear-button{min-width:96px;background:#fff;color:var(--blue);border:1px solid #b9c8dc}
+.search-form .clear-button:hover{background:#f1f5fb}
+@media(max-width:520px){.search-actions{width:100%}.search-actions button{flex:1}}
